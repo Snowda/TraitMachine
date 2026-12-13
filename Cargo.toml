@@ -11,6 +11,10 @@ repository = "https://www.github.com/Snowda/TraitMachine"
 description = "Trait Machine POC"
 keywords = ["traits"]
 
+# Closed list of target triples this repo is built and deployed for; read by Immunity's A1 platform check.
+[package.metadata.immunity]
+targets = ["x86_64-unknown-linux-gnu", "x86_64-unknown-linux-musl"]
+
 [[bin]]
 name = "traitmachine"
 path = "src/main.rs"
@@ -24,6 +28,18 @@ rand = "0.10.4"
 unsafe_code = "deny"
 
 [lints.clippy]
+# Allocation ladder (CoreUtils CODING_STANDARDS.md "Ownership and allocation").
+implicit_clone = "warn"
+unnecessary_to_owned = "warn"
+assigning_clones = "warn"
+inefficient_to_string = "warn"
+format_collect = "warn"
+needless_collect = "warn"
+trivially_copy_pass_by_ref = "warn"
+large_types_passed_by_value = "warn"
+vec_box = "warn"
+rc_buffer = "warn"
+unnecessary_box_returns = "warn"
 ref_option = "deny"
 fn_params_excessive_bools = "deny"
 missing_assert_message = "deny"
