@@ -22,7 +22,7 @@ path = "src/main.rs"
 [dependencies]
 
 # Randomisation
-rand = "0.10.4"
+rand = "0.10.5"
 
 [lints.rust]
 unsafe_code = "deny"
